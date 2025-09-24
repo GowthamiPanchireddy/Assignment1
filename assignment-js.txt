@@ -1,0 +1,74 @@
+****20/09/2025
+//Assignment on Functions in JavaScript
+
+Q1.
+Write a JavaScript function to calculate the factorial of a number.
+--->function factorial(n) {
+    if (n < 0) 
+       return "Factorial not defined for negative numbers";
+    if (n === 0 || n === 1) return 1;
+    return n * factorial(n - 1);
+}
+console.log(factorial(5))
+__________________________________________________________________________________________________________________________________________________________________________________________
+Q2.
+Create a function that checks whether a given number is prime or not.
+--->function isPrime(num) {
+    if (num <= 1) return false;
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+    }
+    return true;
+}
+console.log(isPrime(7)); 
+console.log(isPrime(10));
+_________________________________________________________________________________________________________________________________________________________________________________________
+Q3.
+Write a function that takes two numbers as parameters and returns their sum.
+---->function sum(a, b) {
+    return a + b;
+}
+console.log(sum(4, 6));
+____________________________________________________________________________________________________________________________________________________________________________________________
+Q4.
+Write a JavaScript function that reverses a given string.
+--->function reverseString(str) {
+    let reversed = "";
+    for (let i = str.length - 1; i >= 0; i--) {
+        reversed += str[i];
+    }
+    return reversed;
+}
+console.log(reverseString("hello"));
+_________________________________________________________________________________________________________________________________________________________________________________________
+Q5.
+Create a function expression that finds the maximum of three numbers.
+--->const maxOfThree = function(a, b, c) {
+    return Math.max(a, b, c);
+};
+console.log(maxOfThree(10, 25, 17));
+_______________________________________________________________________________________________________________________________________________________________________________________
+Q6.
+Write a recursive function to generate the Fibonacci series up to n terms.
+--->unction fibonacci(n) {
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    if (n === 2) return [0, 1];
+
+    let seq = fibonacci(n - 1);
+    seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+    return seq;
+}
+console.log(fibonacci(7));
+______________________________________________________________________________________________________________________________________________________________________________________
+Q7.
+Demonstrate the use of a callback function with an example.
+--->function greet(name, callback) {
+    console.log("Hello, " + name + "!");
+    callback();
+}
+
+function sayGoodbye() {
+    console.log("Goodbye!");
+}
+greet("Alice", sayGoodbye);
